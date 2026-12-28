@@ -21,3 +21,12 @@ A modular ETL pipeline built with **Python**, **PostgreSQL**, and **Docker** tha
 1. **Start PostgreSQL with Docker:**
    ```bash
    docker-compose up -d
+
+   ## Running Unit Tests
+
+Unit tests for the transformation layer are located in `test_transform.py` and run with `pytest`.
+
+With your virtual environment activated, run:
+
+```bash
+pytest
