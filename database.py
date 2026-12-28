@@ -1,3 +1,4 @@
+import logging
 import os
 import psycopg2
 from dotenv import load_dotenv
@@ -34,7 +35,7 @@ def create_tables():
         with conn:
             with conn.cursor() as cur:
                 cur.execute(create_query)
-        print("PostgreSQL bağlantısı başarılı ve 'users' tablosu hazır.")
+        logging.info("PostgreSQL bağlantısı başarılı ve 'users' tablosu hazır.")
     finally:
         conn.close()
 

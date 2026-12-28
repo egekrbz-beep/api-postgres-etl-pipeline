@@ -1,9 +1,10 @@
+import logging
 from database import get_connection
 
 
 def load_users(users):
     if not users:
-        print("Yüklenecek kullanıcı bulunamadı.")
+        logging.warning("Yüklenecek kullanıcı bulunamadı.")
         return
 
     upsert_query = """
@@ -27,7 +28,7 @@ def load_users(users):
         with conn:
             with conn.cursor() as cur:
                 cur.executemany(upsert_query, rows)
-        print(f"{len(rows)} kullanıcı PostgreSQL veritabanına başarıyla yüklendi.")
+        logging.info(f"{len(rows)} kullanıcı PostgreSQL veritabanına başarıyla yüklendi.")
     finally:
         conn.close()
 
